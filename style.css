@@ -1,0 +1,119 @@
+body {
+    margin: 0;
+    background-color: #F5F6FA;
+    color: #1E293B;
+    font-family: Arial, sans-serif;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background-color: #1E293B;
+}
+
+a {
+    color: #F5F6FA;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+ul {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+a:hover {
+    color: #A78BFA;
+}
+
+.logo {
+    color: #F5F6FA;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+main {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.summary-cards {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.summary-card {
+    flex: 1;
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.summary-card h3 {
+    color: #64748B;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+}
+
+.summary-card p {
+    color: #1E293B;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.summary-cards {
+    margin-top: 2rem;
+}
+
+.summary-card {
+    transition: transform 0.3s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+}
+
+.summary-card h3 {
+    color: #64748B;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+}
+
+.summary-card p {
+    color: #1E293B;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.subscription-list {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.subscription-card {
+    flex: 1;
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+footer {
+    background-color: #1E293B;
+    color: #F5F6FA;
+    text-align: center;
+    padding: 2rem;
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SubTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav aria-label="Ana Menü">
+            <div class="logo">SubTrack</div>
+
+            <ul>
+                <li><a href="#anasayfa">Anasayfa</a></li>
+                <li><a href="#aboneliklerim">Aboneliklerim</a></li>
+                <li><a href="#butcem">Bütçem</a></li>
+                <li><a href="#hakkinda">Hakkında</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="anasayfa">
+        <h1>Aboneliklerinizi Yönetin</h1>
+        <p>Aboneliklerinizi kolayca yönetin ve aylık harcamalarınızı takip edin.</p>
+
+        <div class="summary-cards">
+            <div class="summary-card">
+                <h2>Aylık Toplam Harcama</h2>
+                <p>$38.97</p>
+            </div>
+
+            <div class="summary-card">
+                <h2>Aktif Abonelikler</h2>
+                <p>3</p>
+            </div>
+
+            <div class="summary-card">
+                <h2>Kalan Bütçe</h2>
+                <p>$61.03</p>
+            </div>
+        </div>
+
+        <section id="aboneliklerim">
+            <h2>Aboneliklerim</h2>
+            <div>
+                <h3>Netflix</h3>
+                <p>$15.99</p>
+            </div>
+
+            <div>
+                <h3>Spotify</h3>
+                <p>$9.99</p>
+            </div>
+
+            <div>
+                <h3>YouTube Premium</h3>
+                <p>$12.99</p>
+            </div>
+        </section>
+
+        <section id="butcem">
+            <h2>Bütçe Yönetimi</h2>
+            <p>Aylık bütçenizi belirleyin ve harcamalarınızı takip edin.</p>
+
+            <div>
+                <h3>Aylık Bütçe Limiti</h3>
+                <p>$100.00</p>
+            </div>
+
+            <div>
+                <h3>Harcanan Tutar</h3>
+                <p>$38.97</p>
+            </div>
+
+            <div>
+                <h3>Kalan Bütçe</h3>
+                <p>$61.03</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Yeni Abonelik Ekle</h2>
+            <form>
+                <label for="sub-name">Abonelik Adı:</label>
+                <input type="text" id="sub-name" name="subName" required>
+
+                <label for="sub-price">Abonelik Ücreti:</label>
+                <input type="number" id="sub-price" name="subPrice" step="0.01" min="0" required>
+
+                <label for="sub-category">Kategori:</label>
+                <select id="sub-category" name="subCategory">
+                    <option value="Eğlence">Eğlence</option>
+                    <option value="Müzik">Müzik</option>
+                    <option value="Eğitim">Eğitim</option>
+                    <option value="Diğer">Diğer</option>
+                </select>
+
+                <label for="sub-date">Yenilenme Tarihi:</label>
+                <input type="date" id="sub-date" name="subDate" required>
+
+                <label for="sub-payment">Ödeme Yöntemi:</label>
+                <select id="sub-payment" name="subPayment">
+                    <option value="Kredi Kartı">Kredi Kartı</option>
+                    <option value="Banka Kartı">Banka Kartı</option>
+                    <option value="PayPal">PayPal</option>
+                    <option value="Diğer">Diğer</option>
+                </select>
+
+                <button type="submit">Abonelik Ekle</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+
+    <footer id="hakkinda">
+        <h2>SubTrack</h2>
+        <p>Aboneliklerinizi kolay bir şekilde yönetin.</p>
+        <p>Geliştiren: Eylül Karataş</p>
+        <p>&copy; 2026 SubTrack. Tüm hakları saklıdır.</p>
+    </footer>
+
+</body>
+
+</html>
