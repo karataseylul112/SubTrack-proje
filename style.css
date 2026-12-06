@@ -117,3 +117,46 @@ footer {
     text-align: center;
     padding: 2rem;
 }
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    main {
+        padding: 1rem;
+    }
+
+    .summary-cards,
+    .subscription-list {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .summary-card p {
+        font-size: 1.4rem;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    form input,
+    form select,
+    form button {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+        padding: 0.75rem;
+    }
+}
