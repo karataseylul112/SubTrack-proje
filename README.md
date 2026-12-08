@@ -6,7 +6,8 @@ Dijital aboneliklerin tek ekrandan eklenmesini, yenileme tarihlerinin izlenmesin
 
 Proje Önizlemesi
 
-![Uploading subtracl.png…]()
+<img width="1866" height="887" alt="subtracl" src="https://github.com/user-attachments/assets/9a7ab548-0655-48ed-a386-7394ad080c45" />
+
 
 
 
