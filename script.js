@@ -102,4 +102,135 @@ if (form) {
     });
 }
 
+const navbar = document.querySelector("nav");
+if (navbar && !document.querySelector(".theme-toggle-btn")) {
+    const themeBtn = document.createElement("button");
+    themeBtn.type = "button";
+    themeBtn.className = "theme-toggle-btn";
+
+    const isDarkSaved = localStorage.getItem("subtrack_theme") === "dark";
+    if (isDarkSaved) document.body.classList.add("dark-mode");
+    themeBtn.textContent = isDarkSaved ? "Aydınlık" : "Karanlık";
+
+    themeBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+        const darkActive = document.body.classList.contains("dark-mode");
+        themeBtn.textContent = darkActive ? "Aydınlık" : "Karanlık";
+        localStorage.setItem("subtrack_theme", darkActive ? "dark" : "light");
+    });
+
+    navbar.appendChild(themeBtn);
+}
+
+const categoryColors = {
+    "Eğlence": "#A78BFA",
+    "Müzik": "#10B981",
+    "Eğitim": "#3B82F6",
+    "Diğer": "#F59E0B"
+};
+
+const originalRenderAll = renderAll;
+renderAll = function () {
+    originalRenderAll();
+
+    if (subscriptions.length === 0) {
+        subscriptionList.innerHTML = `
+            <div class="empty-state">
+                <h3>Henüz aktif aboneliğin yok</h3>
+                <p>Aşağıdaki "Yeni Abonelik Ekle" formunu kullanarak ilk aboneliğini ekleyebilirsin.</p>
+            </div>
+        `;
+    }
+
+    let progressWrapper = budgetSection.querySelector(".budget-progress-wrapper");
+    if (!progressWrapper) {
+        progressWrapper = document.createElement("div");
+        progressWrapper.className = "budget-progress-wrapper";
+        progressWrapper.innerHTML = `
+            <div class="budget-progress-header">
+                <span>Bütçe Kullanımı</span>
+                <span class="budget-progress-text">0%</span>
+            </div>
+            <div class="budget-progress-track">
+                <div class="budget-progress-fill"></div>
+            </div>
+        `;
+        budgetSection.appendChild(progressWrapper);
+    }
+
+    const totalSpent = subscriptions.reduce((sum, sub) => sum + Number(sub.price || 0), 0);
+    const rawPercent = budgetLimit > 0 ? (totalSpent / budgetLimit) * 100 : 0;
+    const clampedPercent = Math.min(Math.max(rawPercent, 0), 100);
+
+    const progressText = progressWrapper.querySelector(".budget-progress-text");
+    const progressFill = progressWrapper.querySelector(".budget-progress-fill");
+
+    if (progressText) progressText.textContent = `%${rawPercent.toFixed(1)}`;
+    if (progressFill) {
+        progressFill.style.width = `${clampedPercent}%`;
+        progressFill.classList.remove("warning", "danger");
+        if (rawPercent >= 100) {
+            progressFill.classList.add("danger");
+        } else if (rawPercent >= 70) {
+            progressFill.classList.add("warning");
+        }
+    }
+
+    let chartWrapper = budgetSection.querySelector(".category-chart-wrapper");
+    if (!chartWrapper) {
+        chartWrapper = document.createElement("div");
+        chartWrapper.className = "category-chart-wrapper";
+        chartWrapper.innerHTML = `
+            <h3>Kategori Dağılımı</h3>
+            <div class="category-chart-content">
+                <div class="donut-chart"></div>
+                <ul class="category-legend"></ul>
+            </div>
+        `;
+        budgetSection.appendChild(chartWrapper);
+    }
+
+    const donutEl = chartWrapper.querySelector(".donut-chart");
+    const legendEl = chartWrapper.querySelector(".category-legend");
+
+    const totalsByCategory = {};
+    let grandTotal = 0;
+
+    subscriptions.forEach((sub) => {
+        const cat = sub.category || "Diğer";
+        const price = Number(sub.price || 0);
+        totalsByCategory[cat] = (totalsByCategory[cat] || 0) + price;
+        grandTotal += price;
+    });
+
+    if (grandTotal <= 0) {
+        donutEl.style.background = "#E2E8F0";
+        legendEl.innerHTML = `<li>Henüz harcama verisi yok.</li>`;
+        return;
+    }
+
+    let currentDeg = 0;
+    const gradientParts = [];
+    const legendItems = [];
+
+    Object.entries(totalsByCategory).forEach(([cat, amount]) => {
+        const share = (amount / grandTotal) * 100;
+        const deg = (share / 100) * 360;
+        const color = categoryColors[cat] || "#64748B";
+
+        gradientParts.push(`${color} ${currentDeg}deg ${currentDeg + deg}deg`);
+        currentDeg += deg;
+
+        legendItems.push(`
+            <li>
+                <span class="legend-dot" style="background-color: ${color};"></span>
+                <span>${cat}: <strong>$${amount.toFixed(2)}</strong> (%${share.toFixed(1)})</span>
+            </li>
+        `);
+    });
+
+    donutEl.style.background = `conic-gradient(${gradientParts.join(", ")})`;
+    legendEl.innerHTML = legendItems.join("");
+};
+
 renderAll();
