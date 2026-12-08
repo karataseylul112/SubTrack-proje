@@ -6,7 +6,8 @@ Dijital aboneliklerin tek ekrandan eklenmesini, yenileme tarihlerinin izlenmesin
 
 Proje Önizlemesi
 
-<img width="1881" height="892" alt="SubTrack-img" src="https://github.com/user-attachments/assets/b8f449bc-69d1-438c-ade5-c754d6cef1fe" />
+![Uploading subtracl.png…]()
+
 
 
 Özellikler
